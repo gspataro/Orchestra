@@ -4,9 +4,9 @@ namespace Orchestra\Console\Command;
 
 use RuntimeException;
 
-final class RehearsalCommand extends BaseCommand
+final class RehearseCommand extends BaseCommand
 {
-    protected string $name = 'rehearsal';
+    protected string $name = 'rehearse';
     protected ?string $description = 'Run preview server';
 
     /**

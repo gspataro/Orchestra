@@ -10,7 +10,7 @@ use Orchestra\Console\Command\BuildCommand;
 use Orchestra\Application\Component;
 use Orchestra\Application\Solista;
 use Orchestra\Console\Command\CacheCleanCommand;
-use Orchestra\Console\Command\RehearsalCommand;
+use Orchestra\Console\Command\RehearseCommand;
 
 final class ConsoleComponent extends Component
 {
@@ -39,7 +39,7 @@ final class ConsoleComponent extends Component
         );
 
         $commands->register(
-            new RehearsalCommand($container)
+            new RehearseCommand($container)
         );
 
         $commands->register(
