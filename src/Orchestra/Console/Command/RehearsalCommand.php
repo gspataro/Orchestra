@@ -36,17 +36,17 @@ final class RehearsalCommand extends BaseCommand
         $host = $this->argument('host') ?? 'localhost';
         $port = $this->argument('port') ?? 8080;
 
-        $command = sprintf(
-            "php -S %s:%d %s",
-            $host,
-            $port,
+        $command = [
+            PHP_BINARY,
+            '-S',
+            sprintf('%s:%d', $host, $port),
             dirname(__DIR__, 2) . '/Rehearsal/resources/server.php'
-        );
+        ];
 
         $descriptors = [
-            0 => ["pipe", "r"],
-            1 => ["pipe", "w"],
-            2 => ["pipe", "w"]
+            0 => STDIN,
+            1 => STDOUT,
+            2 => ['pipe', 'w']
         ];
 
         $process = proc_open($command, $descriptors, $pipes);
@@ -56,16 +56,6 @@ final class RehearsalCommand extends BaseCommand
         }
 
         $this->output->print("{bold}{fg_green}Rehearsal server running at http://{$host}:{$port}{nl}");
-
-        while (true) {
-            $status = proc_get_status($process);
-
-            if (!$status['running']) {
-                break;
-            }
-
-            usleep(200000);
-        }
 
         proc_close($process);
     }
